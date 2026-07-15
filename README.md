@@ -133,3 +133,48 @@ Trigger: Google Form 제출
   ↓
 Action 1: Google Sheets에 저장
 Action 2: Slack에 "합격!" 메시지
+
+
+ 결과 예시
+아래는 정답이 아니라 참고 예시다. 실제 내용은 달라도 된다.
+
+프로젝트 1 예시
+
+## 자동화 도구 비교 구현 (Make vs Zapier)
+
+워크플로우: "Google Form 제출 → 조건 분기(점수 기준) → Google Sheets 기록 + Slack 알림"
+
+### [Make 구현]
+- Trigger: Google Forms – Watch Responses
+- Router: 점수 80점 이상 / 미만 분기
+- Action 1: Google Sheets – Add a Row (합격자 시트)
+- Action 2: Slack – Send a Message (합격 알림)
+
+### [Zapier 구현]
+- Trigger: Google Forms – New Response in Spreadsheet
+- Filter: 점수 80점 이상만 통과
+- Action 1: Google Sheets – Create Spreadsheet Row
+- Action 2: Slack – Send Channel Message
+
+### 비교 항목(표로 작성하는 것을 추천)
+1) UI/UX: Make은 시각적 노드 기반 / Zapier는 리스트 기반
+2) 설정 난이도: Make은 초기 학습 곡선 있음 / Zapier는 직관적
+3) 연동 서비스 범위: 두 도구 모두 광범위하나 세부 커넥터 차이 존재
+4) 무료 플랜: Make 1,000 Ops/월 / Zapier 100 Tasks/월(예시)
+5) 실행 로그: Make은 실행 히스토리에서 단계별 데이터 확인 가능 / Zapier는 Task History
+
+
+프로젝트 2 예시 (자유 주제: 팀 회의록 자동 정리 및 알림)
+
+## 자유 주제: 팀 회의록 자동 정리 및 알림
+
+반복 업무 정의: 매주 회의 후 회의록을 Google Docs에 작성하면 핵심 내용을 요약해 Slack 채널에 공유하는 작업
+
+선정 도구: Make (시각적 분기 설계가 직관적이고 무료 Ops 범위 내 구현 가능)
+
+워크플로우 흐름:
+1) Trigger: Google Docs – Watch Documents (새 문서 감지)
+2) Action 1: 텍스트 파싱(제목/참석자/결정사항 추출)
+3) Filter: 결정사항이 존재하는 경우에만 다음 단계로
+4) Action 2: Slack – Send a Message (요약 내용 + 담당자 멘션)
+5) Action 3: Google Sheets – Add a Row (회의록 이력 기록)
