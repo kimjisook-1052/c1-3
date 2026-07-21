@@ -1,179 +1,262 @@
-노코드 자동화 미션 쉽게 이해하기 🎯
+노코드 자동화 기초: Make & Zapier로 Google Form 자동화하기
 
 
-📌 핵심 개념 먼저 이해하기
+📋 전체 흐름 미리보기
+code
+📋 복사
+Google Form 제출
+    ↓
+[조건 분기] 나이 50살 미만 / 이상
+    ↓                    ↓
+Google Sheets      Google Sheets
+(20대~40대)        (50대~)
+    ↓                    ↓
+Discord 알림       Discord 알림
+(다른 메시지)      (다른 메시지)
+🔧 1단계: 준비물 확인
+시작하기 전에 다음을 준비하세요:
 
-1️⃣ Trigger(트리거) = "시작 신호"
-예시: 이메일이 도착했다 → 자동화 시작!
-자동화가 언제 시작될지 정하는 것
-"Google Form 제출됨", "이메일 받음", "시간 되었음" 등
+항목	필요 여부	설명
+Google 계정	✅ 필수	Gmail, Google Form, Google Sheets 사용
+Discord 서버	✅ 필수	테스트용 채널 1개 필요
+Make 계정	✅ 필수	make.com 무료 가입
+Zapier 계정	✅ 필수	zapier.com 무료 가입
+계정 생성 팁:
 
-2️⃣ Action(액션) = "실행 동작"
-예시: 받은 이메일 내용을 스프레드시트에 저장하기
-Trigger 후에 실제로 하는 일들
-"데이터 저장", "메시지 보내기", "파일 생성" 등
+Make, Zapier 모두 Google 계정으로 빠르게 가입 가능합니다
+Discord는 이미 있다면 기존 서버 사용, 없으면 테스트용 새 서버 1개 만들기
+📝 2단계: Google Form 만들기
+2-1) Google Form 생성
+Google Forms 접속
+"+" 버튼 클릭 → 새 양식 만들기
+제목: 설문조사 - 나이 성별 이메일
+2-2) 질문 3개 추가
+질문 1: 나이
 
-3️⃣ 조건 분기(Filter/Router) = "길 나누기"
-예시: 점수가 80점 이상이면 → A 경로
-      점수가 80점 미만이면 → B 경로
-상황에 따라 다른 일을 하도록 나누는 것
+질문: 나이를 입력해주세요
+유형: 단답형 (숫자만 입력)
+질문 2: 성별
 
-🎬 구체적인 예시로 이해하기
-실제 상황
-매일 아침 이메일 확인 → 스프레드시트에 기록 → 팀 채널에 공유
-(이 반복 작업을 자동화하고 싶다!)
+질문: 성별을 선택해주세요
+유형: 객관식
+선택지: 남성, 여성
+질문 3: 이메일
 
-자동화 흐름
-┌─────────────────────────────────────────────────┐
-│ Trigger: 이메일 도착                             │
-│ (Gmail에서 새 이메일 감지)                       │
-└────────────────┬────────────────────────────────┘
-                 ↓
-┌─────────────────────────────────────────────────┐
-│ 조건 분기: 이메일이 중요한가?                    │
-└────────────────┬────────────────────────────────┘
-        ┌────────┴────────┐
-        ↓                 ↓
-    YES(중요)        NO(일반)
-        ↓                 ↓
-   ┌────────┐        ┌────────┐
-   │Action1 │        │Action2 │
-   │빨간색  │        │파란색  │
-   │표시    │        │표시    │
-   └────────┘        └────────┘
-        ↓                 ↓
-   ┌────────────────────────────┐
-   │Action3: Slack에 알림 보내기 │
-   └────────────────────────────┘
+질문: 이메일을 입력해주세요
+유형: 단답형
+2-3) 응답 수집 설정
+상단 "응답" 탭 클릭
+Google Sheets 아이콘 클릭 → "새 스프레드시트 만들기"
+스프레드시트 이름: 설문조사_응답
+✅ 결과: Google Sheets에 자동으로 응답이 기록됩니다
 
-📋 이 미션이 요구하는 것 (쉽게 정리)
-프로젝트 1: 도구 비교하기 🔄
+🔗 3단계: Discord Webhook 설정
+Make와 Zapier에서 Discord로 메시지를 보내려면 Webhook URL이 필요합니다.
 
-목표: 같은 자동화를 2개 도구로 만들고 비교하기
+3-1) Discord 서버에서 Webhook 생성
+Discord 서버 진입
+왼쪽 채널 목록에서 테스트 채널 우클릭
+"채널 수정" → "연동" → "웹훅"
+"새 웹훅" 클릭
+이름: Make_Zapier_Test
+"웹훅 URL 복사"
+code
+📋 복사
+예시: https://discordapp.com/api/webhooks/123456789/abcdefg...
+⚠️ 중요: 이 URL을 안전한 곳에 메모해두세요 (나중에 사용)
 
-예시)
-- Make로 만들기 ✓
-- Zapier로 만들기 ✓
-- "Make가 더 쉽네요! 왜냐하면..."이라고 비교 쓰기 ✓
-최소 요구사항:
+⚙️ 4단계: Make에서 워크플로우 만들기
+4-1) Make 로그인 및 시나리오 생성
+make.com 접속 → 로그인
+"Create a new scenario" 클릭
+이름: Google Form to Sheets & Discord (Make)
+4-2) Trigger 설정: Google Form 응답 감지
+빈 박스 클릭 (첫 번째 모듈)
+"Google Forms" 검색 → 선택
+"Watch Responses" 선택
+"Create a connection" 클릭 → Google 계정 로그인
+Form 선택: 위에서 만든 설문조사 - 나이 성별 이메일 선택
+"OK" 저장
+✅ 확인: Trigger가 설정되었습니다
 
-✅ Trigger 1개 (예: 이메일 도착)
-✅ Action 2개 이상 (예: 스프레드시트 저장 + Slack 메시지)
-✅ 조건 분기 1개 (예: 중요도에 따라 다르게 처리)
+4-3) 조건 분기 추가: 나이 50살 기준
+Trigger 오른쪽 "+" 버튼 클릭
+"Router" 검색 → 선택 (분기를 만드는 모듈)
+"OK" 클릭
+Router 설정:
 
-프로젝트 2: 내가 원하는 자동화 만들기 🚀
+기본 경로(Default route)는 자동 생성됨
+"Add a route" 클릭 → 첫 번째 분기 추가
+첫 번째 분기: 50살 미만
 
-목표: 내 일상의 반복 업무 1개를 자동화하기
+조건 설정:
+왼쪽: 나이 (Form의 나이 필드)
+중간: < (작음)
+오른쪽: 50
+두 번째 분기: 50살 이상 (자동 생성됨)
 
-예시)
-- 반복 업무: "매주 회의 후 회의록을 요약해서 공유"
-- 도구 선택: Make 사용 (이유: 시각적이고 쉬워서)
-- 구현: 실제로 동작하게 만들기
+조건: 첫 번째 분기가 아닌 경우 (자동)
+4-4) Action 1: Google Sheets에 기록
+첫 번째 분기 (50살 미만):
 
-🛠️ 추천 시작 방법
+첫 번째 분기 아래 "+" 클릭
+"Google Sheets" 검색 → "Add a Row" 선택
+Connection: Google 계정 선택
+Spreadsheet: 설문조사_응답 선택
+Sheet: Form Responses 1 선택
+매핑 설정:
+나이: Age (Form 필드)
+성별: Gender
+이메일: Email
+분류: 20대~40대 (직접 입력)
+두 번째 분기 (50살 이상):
 
-Step 1: 쉬운 도구부터 시작하기
+두 번째 분기 아래 "+" 클릭
+동일하게 "Google Sheets" → "Add a Row"
+동일한 설정하되, 분류는 50대 이상 입력
+4-5) Action 2: Discord 알림 보내기
+첫 번째 분기 (50살 미만):
 
-추천 조합 (진입장벽 낮음):
-- Google Forms (Trigger)
-- Google Sheets (Action 1 - 데이터 저장)
-- Slack 또는 Discord (Action 2 - 알림)
-- Make 또는 Zapier (자동화 도구)
+Google Sheets 모듈 오른쪽 "+" 클릭
+"HTTP" 검색 → "Make a request" 선택
+설정:
+URL: 위에서 복사한 Discord Webhook URL
+Method: POST
+Headers: 추가 안 함
+Body type: JSON
+Request content:
+json
+📋 복사
+{
+  "content": "✅ 20대~40대 응답자 등록됨\n이름: [성별]\n이메일: [Email]"
+}
+두 번째 분기 (50살 이상):
 
-Step 2: 프로젝트 1 진행 순서
+동일하게 HTTP 모듈 추가
+Request content:
+json
+📋 복사
+{
+  "content": "🎯 50대 이상 응답자 등록됨\n이름: [성별]\n이메일: [Email]"
+}
+4-6) 저장 및 활성화
+왼쪽 상단 "Save" 클릭
+"Turn on" 토글 활성화
+✅ Make 워크플로우 완성!
 
-1) Make에서 간단한 자동화 만들기
-   → 스크린샷 찍기
-   → 실제로 작동하는지 확인하기
+⚙️ 5단계: Zapier에서 워크플로우 만들기
+5-1) Zapier 로그인 및 Zap 생성
+zapier.com 접속 → 로그인
+"Create Zap" 클릭
+이름: Google Form to Sheets & Discord (Zapier)
+5-2) Trigger 설정
+"Trigger" 섹션
+"Google Forms" 검색 → 선택
+"New Response in Spreadsheet" 선택
+Account: Google 계정 연결
+Spreadsheet: 설문조사_응답 선택
+Worksheet: Form Responses 1 선택
+"Continue"
+5-3) 조건 분기 추가
+"+" 버튼 → "Filter" 추가
+조건 설정:
+Field: 나이 선택
+Condition: Less than (작음)
+Value: 50
+"Continue"
+⚠️ 주의: Zapier의 Filter는 조건을 만족하는 경우만 진행합니다.
+50살 이상인 경우를 처리하려면 별도의 Zap 2개를 만들어야 합니다.
 
-2) Zapier에서 같은 것 만들기
-   → 스크린샷 찍기
-   → 실제로 작동하는지 확인하기
+5-4) Action 1: Google Sheets 기록 (50살 미만)
+"Action" 섹션
+"Google Sheets" → "Create Spreadsheet Row"
+Spreadsheet: 설문조사_응답
+Worksheet: Form Responses 1
+매핑:
+나이: Age
+성별: Gender
+이메일: Email
+분류: 20대~40대 (직접 입력)
+"Continue"
+5-5) Action 2: Discord 알림 (50살 미만)
+"+" → "Webhooks by Zapier" 검색
+"POST" 선택
+설정:
+URL: Discord Webhook URL
+Payload Type: JSON
+Data:
+json
+📋 복사
+{
+  "content": "✅ 20대~40대 응답자 등록됨\n이메일: [Email]"
+}
+"Continue" → "Publish"
+✅ Zap 1 (50살 미만) 완성!
 
-3) 비교 표 만들기
-   - UI는 어떻게 다른가?
-   - 설정이 쉬운가?
-   - 무료 범위는?
-   - 등등...
+5-6) Zap 2 만들기: 50살 이상
+다시 "Create Zap"
+이름: Google Form to Sheets & Discord - 50+ (Zapier)
+Trigger: 동일 (Google Forms)
+Filter 조건:
+Field: 나이
+Condition: Greater than or equal to
+Value: 50
+Action 1: Google Sheets (분류: 50대 이상)
+Action 2: Discord (다른 메시지)
+"Publish"
+✅ Zapier 워크플로우 완성!
 
-Step 3: 프로젝트 2 진행 순서
+🧪 6단계: 테스트하기
+6-1) Google Form 제출
+Google Form 링크 공유 (또는 본인이 직접 제출)
+테스트 데이터 1: 나이 35, 성별 남성, 이메일 test1@gmail.com
+테스트 데이터 2: 나이 55, 성별 여성, 이메일 test2@gmail.com
+6-2) 결과 확인
+Make:
 
-1) 내 일상에서 반복되는 일 찾기
-   예: 매일 이메일 정리, 주간 리포트 작성, 회의록 정리 등
+시나리오 페이지 → "Execution history" 확인
+각 분기가 실행되었는지 확인
+Zapier:
 
-2) 어떤 도구로 할지 선택하기
-   (프로젝트 1에서 배운 경험 활용!)
+Zap 페이지 → "Task history" 확인
+각 Zap이 실행되었는지 확인
+Google Sheets:
 
-3) 실제로 만들고 작동 확인하기
+응답 시트에 2개 행이 추가되었는지 확인
+Discord:
 
-4) 스크린샷과 설명 정리하기
+채널에 2개의 다른 메시지가 도착했는지 확인
+📊 7단계: 비교 분석 보고서 작성
+다음 항목을 비교해서 Markdown 문서로 작성하세요:
 
-⚠️ 꼭 기억할 것
-"실제로 동작해야 한다"
-❌ 틀린 예: "이렇게 만들 거예요" (설계만)
-✅ 맞는 예: 실제로 만들어서 작동하는 모습 보여주기
+markdown
+📋 복사
+# Make vs Zapier 비교 분석
 
-조건 분기는 반드시 2가지 경로 모두 테스트
-예: 점수 80점 이상/미만 분기
-- 80점 이상인 경우 실행 결과 스크린샷 ✓
-- 80점 미만인 경우 실행 결과 스크린샷 ✓
+## 1. UI/UX
+- **Make:** 시각적 노드 기반, 드래그 앤 드롭
+- **Zapier:** 리스트 기반, 단계별 설정
 
-민감정보 가리기
-❌ API Key: abc123def456
-✅ API Key: ***
+## 2. 설정 난이도
+- **Make:** 초기 학습 곡선 있음, 라우터 개념 이해 필요
+- **Zapier:** 더 직관적, 필터 개념이 간단함
 
-💡 가장 간단한 시작 예시
+## 3. 조건 분기 처리
+- **Make:** Router로 여러 분기 동시 처리 가능
+- **Zapier:** Filter는 조건 만족 시만 진행 (50+ 처리 위해 Zap 2개 필요)
 
-프로젝트 1 최소 구성:
+## 4. 연동 서비스
+- **Make:** Google Forms, Sheets, Discord 모두 지원
+- **Zapier:** 동일하게 모두 지원
 
-Trigger: Google Form 제출
-  ↓
-조건: 점수 80점 이상인가?
-  ↓
-Action 1: Google Sheets에 저장
-Action 2: Slack에 "합격!" 메시지
+## 5. 무료 플랜
+- **Make:** 1,000 Operations/월
+- **Zapier:** 100 Tasks/월 (더 제한적)
 
+## 6. 실행 로그
+- **Make:** 단계별 데이터 확인 가능, 디버깅 용이
+- **Zapier:** Task History에서 기본 정보만 확인
 
- 결과 예시
-아래는 정답이 아니라 참고 예시다. 실제 내용은 달라도 된다.
-
-프로젝트 1 예시
-
-## 자동화 도구 비교 구현 (Make vs Zapier)
-
-워크플로우: "Google Form 제출 → 조건 분기(점수 기준) → Google Sheets 기록 + Slack 알림"
-
-### [Make 구현]
-- Trigger: Google Forms – Watch Responses
-- Router: 점수 80점 이상 / 미만 분기
-- Action 1: Google Sheets – Add a Row (합격자 시트)
-- Action 2: Slack – Send a Message (합격 알림)
-
-### [Zapier 구현]
-- Trigger: Google Forms – New Response in Spreadsheet
-- Filter: 점수 80점 이상만 통과
-- Action 1: Google Sheets – Create Spreadsheet Row
-- Action 2: Slack – Send Channel Message
-
-### 비교 항목(표로 작성하는 것을 추천)
-1) UI/UX: Make은 시각적 노드 기반 / Zapier는 리스트 기반
-2) 설정 난이도: Make은 초기 학습 곡선 있음 / Zapier는 직관적
-3) 연동 서비스 범위: 두 도구 모두 광범위하나 세부 커넥터 차이 존재
-4) 무료 플랜: Make 1,000 Ops/월 / Zapier 100 Tasks/월(예시)
-5) 실행 로그: Make은 실행 히스토리에서 단계별 데이터 확인 가능 / Zapier는 Task History
-
-
-프로젝트 2 예시 (자유 주제: 팀 회의록 자동 정리 및 알림)
-
-## 자유 주제: 팀 회의록 자동 정리 및 알림
-
-반복 업무 정의: 매주 회의 후 회의록을 Google Docs에 작성하면 핵심 내용을 요약해 Slack 채널에 공유하는 작업
-
-선정 도구: Make (시각적 분기 설계가 직관적이고 무료 Ops 범위 내 구현 가능)
-
-워크플로우 흐름:
-1) Trigger: Google Docs – Watch Documents (새 문서 감지)
-2) Action 1: 텍스트 파싱(제목/참석자/결정사항 추출)
-3) Filter: 결정사항이 존재하는 경우에만 다음 단계로
-4) Action 2: Slack – Send a Message (요약 내용 + 담당자 멘션)
-5) Action 3: Google Sheets – Add a Row (회의록 이력 기록)
+## 결론
+- **Make:** 복잡한 분기 처리가 필요한 경우 추천
+- **Zapier:** 간단한 선형 워크플로우에 추천
