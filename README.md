@@ -260,3 +260,6 @@ markdown
 ## 결론
 - **Make:** 복잡한 분기 처리가 필요한 경우 추천
 - **Zapier:** 간단한 선형 워크플로우에 추천
+
+
+디스코드 웹후크 https://discord.com/api/webhooks/1529049211319095387/i07Hwwby0vv21ojwLhW01EX9XHVj8ZHEfOzTRgKV6OpLDBxNfUVQoyAu8dZ8kZKI8HKO
