@@ -6,10 +6,10 @@ code
 📋 복사
 Google Form 제출
     ↓
-[조건 분기] 나이 50살 미만 / 이상
+[조건 분기] 나이 40살 미만 / 이상
     ↓                    ↓
 Google Sheets      Google Sheets
-(20대~40대)        (50대~)
+(20대~30대)        (40대~)
     ↓                    ↓
 Discord 알림       Discord 알림
 (다른 메시지)      (다른 메시지)
@@ -29,25 +29,21 @@ Discord는 이미 있다면 기존 서버 사용, 없으면 테스트용 새 서
 2-1) Google Form 생성
 Google Forms 접속
 "+" 버튼 클릭 → 새 양식 만들기
-제목: 설문조사 - 나이 성별 이메일
+제목: 설문조사 - 이름 연락처 이메일 나이대
 2-2) 질문 3개 추가
-질문 1: 나이
+질문 1: 이름
 
-질문: 나이를 입력해주세요
-유형: 단답형 (숫자만 입력)
-질문 2: 성별
+질문 2: 연락처
 
-질문: 성별을 선택해주세요
-유형: 객관식
-선택지: 남성, 여성
 질문 3: 이메일
 
-질문: 이메일을 입력해주세요
-유형: 단답형
-2-3) 응답 수집 설정
-상단 "응답" 탭 클릭
+질문 4: 연령대
+유형: 객관식
+선택지: 40세 미만
+       40세 이상
+
 Google Sheets 아이콘 클릭 → "새 스프레드시트 만들기"
-스프레드시트 이름: 설문조사_응답
+스프레드시트 이름: 참가자 연령 조사
 ✅ 결과: Google Sheets에 자동으로 응답이 기록됩니다
 
 🔗 3단계: Discord Webhook 설정
@@ -60,10 +56,8 @@ Discord 서버 진입
 "새 웹훅" 클릭
 이름: Make_Zapier_Test
 "웹훅 URL 복사"
-code
-📋 복사
-예시: https://discordapp.com/api/webhooks/123456789/abcdefg...
-⚠️ 중요: 이 URL을 안전한 곳에 메모해두세요 (나중에 사용)
+
+디스코드 웹훅 URL
 
 https://discord.com/api/webhooks/1533751720738553897/vuXRgc14bXvUfK63b03RQSpH4dvcSdroI27aobke78i2YtFBDSUYG0fi8Lu9W9r5Dyi0
 
@@ -77,45 +71,11 @@ make.com 접속 → 로그인
 "Google Forms" 검색 → 선택
 "Watch Responses" 선택
 "Create a connection" 클릭 → Google 계정 로그인
-Form 선택: 위에서 만든 설문조사 - 나이 성별 이메일 선택
+Form 선택: 위에서 만든 설문조사 - 이름 연락처 이메일 연령대 선택
 "OK" 저장
 ✅ 확인: Trigger가 설정되었습니다
 
-4-3) 조건 분기 추가: 나이 50살 기준
-Trigger 오른쪽 "+" 버튼 클릭
-"Router" 검색 → 선택 (분기를 만드는 모듈)
-"OK" 클릭
-Router 설정:
 
-기본 경로(Default route)는 자동 생성됨
-"Add a route" 클릭 → 첫 번째 분기 추가
-첫 번째 분기: 50살 미만
-
-조건 설정:
-왼쪽: 나이 (Form의 나이 필드)
-중간: < (작음)
-오른쪽: 50
-두 번째 분기: 50살 이상 (자동 생성됨)
-
-조건: 첫 번째 분기가 아닌 경우 (자동)
-4-4) Action 1: Google Sheets에 기록
-첫 번째 분기 (50살 미만):
-
-첫 번째 분기 아래 "+" 클릭
-"Google Sheets" 검색 → "Add a Row" 선택
-Connection: Google 계정 선택
-Spreadsheet: 설문조사_응답 선택
-Sheet: Form Responses 1 선택
-매핑 설정:
-나이: Age (Form 필드)
-성별: Gender
-이메일: Email
-분류: 20대~40대 (직접 입력)
-두 번째 분기 (50살 이상):
-
-두 번째 분기 아래 "+" 클릭
-동일하게 "Google Sheets" → "Add a Row"
-동일한 설정하되, 분류는 50대 이상 입력
 4-5) Action 2: Discord 알림 보내기
 첫 번째 분기 (50살 미만):
 
