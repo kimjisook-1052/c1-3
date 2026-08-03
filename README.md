@@ -65,7 +65,7 @@ code
 예시: https://discordapp.com/api/webhooks/123456789/abcdefg...
 ⚠️ 중요: 이 URL을 안전한 곳에 메모해두세요 (나중에 사용)
 
-https://discord.com/api/webhooks/1529049211319095387/i07Hwwby0vv21ojwLhW01EX9XHVj8ZHEfOzTRgKV6OpLDBxNfUVQoyAu8dZ8kZKI8HKO
+https://discord.com/api/webhooks/1533751720738553897/vuXRgc14bXvUfK63b03RQSpH4dvcSdroI27aobke78i2YtFBDSUYG0fi8Lu9W9r5Dyi0
 
 ⚙️ 4단계: Make에서 워크플로우 만들기
 4-1) Make 로그인 및 시나리오 생성
