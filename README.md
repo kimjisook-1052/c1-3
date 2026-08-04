@@ -89,7 +89,8 @@ Zapier 실행 결과 화면
 <img width="983" height="869" alt="Screenshot 2026-08-04 173609" src="https://github.com/user-attachments/assets/66adea76-dac7-41ee-82b0-8bfe2884ee41" />
 
 
-Zapier는 Paths로 분기를 실행하려면 유료과금이 되어 분기실행은 하지 못했습니다.
+Zapier의 Paths는 유료 전용이라 무료 Filter로 조건 로직만 검증했고, 다중 경로 동시 실행이 필요한 이번 미션에는 무료로 가능한 Make의 Router가 더 적합했습니다.
+
 ---
 
 ## 3. Make vs Zapier 비교 분석
