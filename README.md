@@ -44,17 +44,25 @@ v
 | Action 2 | Google Sheets - Add a Row | "40세 이상" 시트 저장 |
 | Action 3 | Discord - Send a Message | 일반 채널 알림 |
 
+
+
 Make 워크플로우 구성 화면
 
-<img width="1261" height="645" alt="Screenshot 2026-08-04 164559" src="https://github.com/user-attachments/assets/9ebe5bc6-7c91-42f3-b427-281cda01ec9a" />
+
+<img width="1548" height="693" alt="Screenshot 2026-08-04 172046" src="https://github.com/user-attachments/assets/c44abbec-6e4a-43b1-80a3-e5513d65cc40" />
+
+
 
 Make 실행 결과 화면
 
-<img width="383" height="129" alt="Screenshot 2026-08-04 164739" src="https://github.com/user-attachments/assets/44f575bf-9e42-457f-9500-a99c03654af9" />
 
- 
- <img width="392" height="155" alt="Screenshot 2026-08-04 164709" src="https://github.com/user-attachments/assets/69f326cb-8e43-49d2-ae83-d7c4571a9cf3" />
+<img width="742" height="818" alt="Screenshot 2026-08-04 172326" src="https://github.com/user-attachments/assets/e60edead-baae-43c9-aa5d-c6335078b2c5" />
 
+
+<img width="688" height="819" alt="Screenshot 2026-08-04 172354" src="https://github.com/user-attachments/assets/d2c6657a-63b9-4df1-b0b9-9efe2b1e8073" />
+
+
+<img width="928" height="865" alt="Screenshot 2026-08-04 172244" src="https://github.com/user-attachments/assets/3bb8185d-dbc1-4423-9790-492434fc3cc1" />
 
 
 
@@ -68,15 +76,20 @@ Make 실행 결과 화면
 | Action 2 | Google Sheets - Create Spreadsheet Row | "40세 이상" 시트 저장 |
 | Action 3 | Discord - Send Channel Message | 일반 채널 알림 |
 
+
 Zapier 워크플로우 구성 화면
 
-<img width="922" height="713" alt="Screenshot 2026-08-04 164833" src="https://github.com/user-attachments/assets/ec71bff9-fc8d-4dd1-968f-ed4b53653ec3" />
+
+<img width="908" height="792" alt="Screenshot 2026-08-04 172654" src="https://github.com/user-attachments/assets/4185850f-316c-4ea7-84ca-2d2d1317929e" />
 
 
 Zapier 실행 결과 화면
 
 
-(캡쳐이미지 저장)
+<img width="983" height="869" alt="Screenshot 2026-08-04 173609" src="https://github.com/user-attachments/assets/66adea76-dac7-41ee-82b0-8bfe2884ee41" />
+
+
+Zapier는 Paths로 분기를 실행하려면 유료과금이 되어 분기실행은 하지 못했다.
 ---
 
 ## 3. Make vs Zapier 비교 분석
@@ -90,7 +103,6 @@ Zapier 실행 결과 화면
 | 실행 로그 확인 | 실행 히스토리에서 모듈별 입출력 데이터 상세 확인 | Task History로 성공/실패 및 데이터 확인 |
 | 가격 구조 | Operation(모듈 실행) 단위 과금 | Task(Action 실행) 단위 과금 |
 
-비교 항목 6개로 요구 기준(5개 이상)을 충족합니다.
 
 
 ### 각 도구 장단점
@@ -143,7 +155,7 @@ Zapier
 
 Make 워크플로우 구현 화면
 
-(캡처 이미지 삽입)
+
 
 40세 미만 응답 실행 결과 (시트 저장 + 디스코드 알림)
 
@@ -170,6 +182,7 @@ Trigger(폼 제출) 발생 시 자동으로 실행됨을 확인했습니다.
 - Trigger와 Action의 역할, 조건 분기(Router/Filter)의 동작 원리를 직접 구현하며 이해했습니다.
 - 같은 워크플로우라도 Make는 Router로 다중 경로를, Zapier는 Filter로 조건을 처리하는 등 도구별 접근 방식이 다르다는 점을 체감했습니다.
 - Make가 다중 분기와 무료 실행량 측면에서 이번 미션에 더 적합하다는 근거 있는 결론을 얻었습니다.
+- 앞으로 AI 연동 Action(응답 요약)이나 실패 알림 및 재시도 전략까지 확장해보고 싶습니다.
 
 ---
 
@@ -180,6 +193,6 @@ Trigger(폼 제출) 발생 시 자동으로 실행됨을 확인했습니다.
 | Trigger 1개 / Action 2개 이상 / 조건 분기 1개 | 완료 |
 | Make, Zapier 두 도구로 동일 워크플로우 구현 | 완료 |
 | 비교 항목 5개 이상 | 완료 (6개) |
-| 두 분기 경로 각각 실행 결과 캡처 |
-| 민감정보 마스킹 |
+| 두 분기 경로 각각 실행 결과 캡처 | 캡처 확인 |
+| 민감정보 마스킹 | 캡처 확인 |
 | 비교표 수치를 실제 값으로 기입 | 재확인 |
