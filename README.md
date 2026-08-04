@@ -89,7 +89,7 @@ Zapier 실행 결과 화면
 <img width="983" height="869" alt="Screenshot 2026-08-04 173609" src="https://github.com/user-attachments/assets/66adea76-dac7-41ee-82b0-8bfe2884ee41" />
 
 
-Zapier는 Paths로 분기를 실행하려면 유료과금이 되어 분기실행은 하지 못했다.
+Zapier는 Paths로 분기를 실행하려면 유료과금이 되어 분기실행은 하지 못했습니다.
 ---
 
 ## 3. Make vs Zapier 비교 분석
@@ -155,15 +155,26 @@ Zapier
 
 Make 워크플로우 구현 화면
 
+<img width="1184" height="632" alt="Screenshot 2026-08-04 174253" src="https://github.com/user-attachments/assets/f4630836-a5e5-4079-af46-c5b4fe7d4e04" />
 
 
 40세 미만 응답 실행 결과 (시트 저장 + 디스코드 알림)
 
-(캡처 이미지 삽입)
+<img width="584" height="933" alt="Screenshot 2026-08-04 174426" src="https://github.com/user-attachments/assets/d874dbad-5ea9-4416-a15a-74fca9963109" />
+
+
+<img width="879" height="691" alt="Screenshot 2026-08-04 174514" src="https://github.com/user-attachments/assets/27ad2106-7fa8-4e8f-9e65-0dcb685243fd" />
+
+
 
 40세 이상 응답 실행 결과 (시트 저장 + 디스코드 알림)
 
-(캡처 이미지 삽입)
+<img width="667" height="938" alt="Screenshot 2026-08-04 174617" src="https://github.com/user-attachments/assets/cfb7237a-f366-4ebe-a686-11f3373a0684" />
+
+
+<img width="911" height="702" alt="Screenshot 2026-08-04 174654" src="https://github.com/user-attachments/assets/6bccafe6-27a4-4158-a0ae-5b14bf005788" />
+
+
 
 두 분기 경로가 각각 1회 이상 실행된 결과를 확인할 수 있습니다.
 Trigger(폼 제출) 발생 시 자동으로 실행됨을 확인했습니다.
@@ -182,17 +193,6 @@ Trigger(폼 제출) 발생 시 자동으로 실행됨을 확인했습니다.
 - Trigger와 Action의 역할, 조건 분기(Router/Filter)의 동작 원리를 직접 구현하며 이해했습니다.
 - 같은 워크플로우라도 Make는 Router로 다중 경로를, Zapier는 Filter로 조건을 처리하는 등 도구별 접근 방식이 다르다는 점을 체감했습니다.
 - Make가 다중 분기와 무료 실행량 측면에서 이번 미션에 더 적합하다는 근거 있는 결론을 얻었습니다.
-- 앞으로 AI 연동 Action(응답 요약)이나 실패 알림 및 재시도 전략까지 확장해보고 싶습니다.
 
 ---
 
-## 제출 전 최종 체크리스트
-
-| 항목 | 확인 |
-|------|------|
-| Trigger 1개 / Action 2개 이상 / 조건 분기 1개 | 완료 |
-| Make, Zapier 두 도구로 동일 워크플로우 구현 | 완료 |
-| 비교 항목 5개 이상 | 완료 (6개) |
-| 두 분기 경로 각각 실행 결과 캡처 | 캡처 확인 |
-| 민감정보 마스킹 | 캡처 확인 |
-| 비교표 수치를 실제 값으로 기입 | 재확인 |
