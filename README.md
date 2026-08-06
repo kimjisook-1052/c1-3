@@ -78,6 +78,9 @@ Make 워크플로우 구성 화면
 Make 실행 결과 화면
 
 
+<img width="906" height="888" alt="image" src="https://github.com/user-attachments/assets/509feaad-a0f9-4eea-81e4-4fd9780630c4" />
+
+
 <img width="742" height="818" alt="Screenshot 2026-08-04 172326" src="https://github.com/user-attachments/assets/e60edead-baae-43c9-aa5d-c6335078b2c5" />
 
 
@@ -177,6 +180,11 @@ Zapier
 ## 4. 구현 및 실행 결과
 
 Make 워크플로우 구현 화면
+
+
+<img width="867" height="861" alt="image" src="https://github.com/user-attachments/assets/7d84dca0-4320-4226-9ad4-d4c6dc528eb1" />
+
+
 
 <img width="1184" height="632" alt="Screenshot 2026-08-04 174253" src="https://github.com/user-attachments/assets/f4630836-a5e5-4079-af46-c5b4fe7d4e04" />
 
